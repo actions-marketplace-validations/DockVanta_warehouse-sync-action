@@ -1,0 +1,67 @@
+name: 'DockVanta Warehouse Sync'
+author: 'DockVanta'
+description: 'Check DockVanta WMS stock availability, gate storefront deploys on shortages, push orders, and list catalog products.'
+branding:
+  icon: 'package'
+  color: 'blue'
+inputs:
+  action:
+    description: 'Operation to execute: me, check-availability, push-order, or list-products.'
+    required: true
+  api-key:
+    description: 'DockVanta API key (dvk_...).'
+    required: true
+  base-url:
+    description: 'DockVanta API base URL.'
+    required: false
+    default: 'https://api.dockvanta.com'
+  skus:
+    description: 'Comma, space, or newline-separated SKU list for check-availability.'
+    required: false
+  min-qty:
+    description: 'Minimum available quantity required per SKU when checking shortages.'
+    required: false
+    default: '1'
+  fail-on-short:
+    description: 'Fail the action step if any checked SKU is unknown or below min-qty.'
+    required: false
+    default: 'false'
+  order-json:
+    description: 'JSON payload string for push-order (POST /api/v1/orders).'
+    required: false
+  search:
+    description: 'Optional product search query for list-products.'
+    required: false
+  status:
+    description: 'Optional product status filter for list-products.'
+    required: false
+  limit:
+    description: 'Optional page size (1-200) for list-products.'
+    required: false
+  page:
+    description: 'Optional 1-based page number for list-products.'
+    required: false
+  max-retries:
+    description: 'Maximum automatic retries on HTTP 429 rate-limit responses.'
+    required: false
+    default: '3'
+  timeout-ms:
+    description: 'Per-request HTTP timeout in milliseconds.'
+    required: false
+    default: '30000'
+outputs:
+  result:
+    description: 'JSON-encoded response payload from DockVanta.'
+  short-skus:
+    description: 'Comma-separated list of unknown or short SKUs (for check-availability).'
+  has-shortages:
+    description: 'Whether any checked SKU is unknown or below min-qty (true or false).'
+  total-count:
+    description: 'Total matching item count from X-Total-Count (for list-products).'
+  order-id:
+    description: 'Created DockVanta sale order ID (for push-order).'
+  order-number:
+    description: 'Created DockVanta sale order number (for push-order).'
+runs:
+  using: 'node20'
+  main: 'dist/index.js'

@@ -1,0 +1,28 @@
+{
+  "name": "@dockvanta/warehouse-sync-action",
+  "version": "1.0.0",
+  "description": "Official GitHub Action for DockVanta WMS stock availability checks, order sync, and product catalog lookups.",
+  "license": "MIT",
+  "author": "DockVanta <support@dockvanta.com>",
+  "homepage": "https://dockvanta.com/integrations/github-actions/",
+  "repository": "github:dockvanta/warehouse-sync-action",
+  "bugs": {
+    "url": "https://github.com/dockvanta/warehouse-sync-action/issues",
+    "email": "support@dockvanta.com"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "clean": "node -e \"const fs = require('node:fs'); fs.rmSync('dist', { recursive: true, force: true });\"",
+    "build": "npm run clean && tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run build && node --test test/*.test.cjs"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "^20.17.0",
+    "typescript": "^5.8.3"
+  }
+}
